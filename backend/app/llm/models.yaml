@@ -42,6 +42,17 @@ candidates:
       request_timeout_s: 60
     pricing_per_mtok: {input: 0.75, output: 3.75, cache_read: 0.075}  # paid tier, through 2026-12-31
 
+  - id: google_genai:gemini-3.5-flash-lite
+    kind: api
+    note: >-
+      Production primary (2026-12-19). A one-word ping took about 1 s against 85 s for gemini-3.8-flash, whose
+      turns exceeded the primary's turn budget. The Gemini API has a free tier for this model.
+    params:
+      max_tokens: 8192
+      max_retries: 1
+      request_timeout_s: 60
+    pricing_per_mtok: {input: 0.30, output: 2.50, cache_read: 0.03}  # paid tier (2026-12-19)
+
   - id: cerebras:gpt-oss-120b
     kind: api
     note: >-
